@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Heat Index Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, rgba(161, 211, 255, 0.911), rgb(160, 248, 202));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #e02a12;
+      padding: 20px;
+      border-radius: 15px;
+      width: 300px;
+      color: white;
+      text-align: center;
+    }
+
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      background: gold;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Heat Index Checker</h2>
+
+  <input type="number" id="temp" placeholder="Temperature (°C)">
+  <input type="number" id="humidity" placeholder="Humidity (%)">
+
+  <button onclick="checkHeatIndex()">Check</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+function checkHeatIndex() {
+  let t = (document.getElementById("temp").value);
+  let h = (document.getElementById("humidity").value);
+  let result = "";
+
+  if (t >= 20 && t <= 24 && h >= 30 && h <= 50) {
+    result = "≤27°C - Comfortable / Cool";
+  }
+  else if (t >= 25 && t <= 27 && h >= 40 && h <= 60) {
+    result = "28–32°C - Warm";
+  }
+  else if (t >= 28 && t <= 31 && h >= 50 && h <= 70) {
+    result = "33–37°C - Hot";
+  }
+  else if (t >= 32 && t <= 35 && h >= 60 && h <= 80) {
+    result = "38–41°C - Very Hot / Caution";
+  }
+  else if (t >= 36 && h >= 70 && h <= 100) {
+    result = "≥42°C - Extreme Heat / Danger";
+  }
+  else {
+    result = "Conditions not in defined range";
+  }
+
+  document.getElementById("result").innerText = result;
+}
+</script>
+
+</body>
+</html>
